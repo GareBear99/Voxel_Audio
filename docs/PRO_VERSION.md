@@ -44,6 +44,21 @@ Planned benefits:
 - Unlimited no-watermark server FFmpeg exports.
 - Best fit for creators releasing polished visualizers regularly.
 
+## Banner Bass add-on
+
+```text
+$5 USD one-time (lifetime)
+```
+
+Planned rules:
+
+- One-time $5 USD purchase, lifetime entitlement, no subscription.
+- Stripe one-time Checkout (not a subscription).
+- Google OAuth account login.
+- License key issued on purchase; unlocks in the app and on the public GitHub.io page (`banner-bass.html`).
+- Does not change any export quota — it is an add-on, not a tier.
+- **Feature not defined yet** — see `docs/BANNER_BASS.md`. The purchase flow, license-key unlock, and Google sign-in scaffolding are shipped in v1.8.17; the exact Banner Bass feature still needs to be defined before the add-on goes live.
+
 ## Required integrations
 
 - Google OAuth login.

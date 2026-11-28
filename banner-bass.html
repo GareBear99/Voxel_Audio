@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="Banner Bass — a $5 USD one-time lifetime add-on for Voxel Audio."/>
+<meta name="theme-color" content="#28e7ff"/>
+<title>Banner Bass — $5 Lifetime Add-on for Voxel Audio</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root{--bg:#050814;--panel:#0a0f24;--text:#f2e8ff;--muted:#9fa7bf;--cyan:#28e7ff;--purple:#bc7cff;--pink:#ff5ca0;--green:#9dffb2}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 50% 20%,#1a1040 0%,var(--bg) 55%);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+  .badge{display:inline-block;border:1px solid var(--purple);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--purple);letter-spacing:.08em}
+  h1{font-size:44px;margin:14px 0 4px}
+  h1 .bass{color:var(--cyan)}
+  .sub{color:var(--muted);font-size:15px}
+  .price{font-size:30px;margin:28px 0 4px}
+  .price small{font-size:15px;color:var(--muted)}
+  .card{background:var(--panel);border:1px solid #ffffff22;border-radius:14px;padding:20px;margin:20px 0}
+  .card h2{margin:0 0 10px;font-size:18px}
+  .card p{margin:8px 0;color:#d8dcf0}
+  .note{color:var(--muted);font-size:13px}
+  .warn{color:#ffd28a}
+  button{font:inherit;background:#1b2350;color:var(--text);border:1px solid var(--cyan);border-radius:8px;padding:10px 16px;cursor:pointer}
+  button:hover{background:#26307a}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  input{font:inherit;background:#050814;color:var(--text);border:1px solid #ffffff33;border-radius:8px;padding:10px 12px;width:100%}
+  label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .state{font-size:13px}
+  a{color:var(--cyan)}
+  footer{margin-top:40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">VOXEL AUDIO ADD-ON</span>
+  <h1>Banner <span class="bass">Bass</span></h1>
+  <p class="sub">A one-time add-on for Voxel Audio — the no-server local audio visualizer and FFmpeg MP4 render kit builder.</p>
+
+  <div class="price">$5 USD <small>one-time · lifetime · no subscription</small></div>
+
+  <div class="card">
+    <h2>What it is</h2>
+    <p>Banner Bass is a <strong>$5 one-time lifetime add-on</strong> for Voxel Audio. Pay once, keep it forever.</p>
+    <p class="warn">The exact Banner Bass feature is still being defined. This page and the in-app scaffolding (purchase flow, license-key unlock, Google sign-in) are live so the add-on can go live the moment the feature is defined and Stripe is connected. Nothing about the feature itself is final yet.</p>
+    <p>Until Stripe is connected, checkout is disabled and <strong>no payment is taken</strong>.</p>
+  </div>
+
+  <div class="card">
+    <h2>1 · Sign in with Google</h2>
+    <p class="note">Your purchase and license are tied to your Google account once sign-in is configured.</p>
+    <div class="row">
+      <span id="googleSignInSlot"></span>
+      <button id="googleSignInBtn" type="button">Sign in with Google</button>
+      <button id="googleSignOutBtn" type="button" style="display:none">Sign out</button>
+      <span class="state" id="googleAuthState">not signed in</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Get Banner Bass</h2>
+    <p class="note">One-time $5 USD. Stripe Checkout opens here once Stripe is connected.</p>
+    <div class="row">
+      <button id="bannerBassBuyBtn" type="button">Buy Banner Bass — $5 Lifetime</button>
+      <span class="state" id="bannerBassState">Banner Bass locked</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Unlock with your license key</h2>
+    <p class="note">After purchase you get a license key. Enter it here (or in the Voxel Audio app) — the unlock is shared on this site, so unlocking here also unlocks the app.</p>
+    <label for="bannerBassKeyInput">Banner Bass license key</label>
+    <input id="bannerBassKeyInput" type="password" placeholder="license key from your $5 purchase" autocomplete="off"/>
+    <div class="row" style="margin-top:12px">
+      <button id="bannerBassUnlockBtn" type="button">Unlock with License Key</button>
+      <button id="bannerBassLockBtn" type="button">Lock Banner Bass</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Voxel Audio pricing</h2>
+    <p>Free — watermarked browser Record exports, 5/week.<br/>
+    $3 USD/month — 99 server FFmpeg exports/month.<br/>
+    $7 USD/month — unlimited no-watermark Record + server FFmpeg exports.<br/>
+    <strong>Banner Bass — $5 USD one-time lifetime add-on.</strong></p>
+    <p><a href="./index.html">Open Voxel Audio</a> · <a href="https://github.com/GareBear99/Voxel_Audio">GitHub repo</a></p>
+  </div>
+
+  <footer>A TizWildin Entertainment Product · Voxel Audio v1.8.17</footer>
+</div>
+<script>
+/* Banner Bass public page — same entitlement scaffold as index.html.
+   No live charges: STRIPE_CHECKOUT_ENABLED is false until Stripe is wired.
+   License verification is a local development scaffold; production must
+   verify licenses server-side. See docs/BANNER_BASS.md. */
+const BANNER_BASS_PRICE_USD=5;
+const BANNER_BASS_LICENSE_KEY='VOXEL-AUDIO-BANNER-BASS';
+const BANNER_BASS_UNLOCK_STORAGE_KEY='voxel_audio_banner_bass_unlocked_v1';
+const BANNER_BASS_KEY_STORAGE_KEY='voxel_audio_banner_bass_key_v1';
+const STRIPE_CHECKOUT_ENABLED=false; // Set true + add the Price ID below once Stripe is connected.
+const BANNER_BASS_STRIPE_PRICE_ID=''; // TODO: Stripe Price ID for the $5 one-time Banner Bass add-on.
+const GOOGLE_OAUTH_CLIENT_ID=''; // TODO: paste your Google Cloud OAuth 2.0 client ID here.
+const GOOGLE_USER_STORAGE_KEY='voxel_audio_google_user_v1';
+let bannerBassUnlocked=false;
+let googleUser=null;
+const $=id=>document.getElementById(id);
+function isValidBannerBassKey(key){return (key||'').trim()===BANNER_BASS_LICENSE_KEY;}
+function note(el,msg){if(el)el.textContent=msg;}
+function updateBannerBassState(){
+  note($('bannerBassState'),bannerBassUnlocked?'Banner Bass unlocked — $5 lifetime add-on active':'Banner Bass locked');
+  const s=$('bannerBassState');if(s)s.style.color=bannerBassUnlocked?'#9dffb2':'#9fa7bf';
+  const buy=$('bannerBassBuyBtn');if(buy)buy.disabled=bannerBassUnlocked;
+}
+function unlockBannerBass(){
+  const key=($('bannerBassKeyInput')&&$('bannerBassKeyInput').value||'').trim();
+  if(isValidBannerBassKey(key)){
+    bannerBassUnlocked=true;
+    try{localStorage.setItem(BANNER_BASS_UNLOCK_STORAGE_KEY,'1');localStorage.setItem(BANNER_BASS_KEY_STORAGE_KEY,key);}catch(e){}
+    updateBannerBassState();
+    alert('Banner Bass unlocked. $5 lifetime add-on is active on this browser.');
+  }else{
+    bannerBassUnlocked=false;
+    updateBannerBassState();
+    alert('Banner Bass key rejected. The add-on stays locked.');
+  }
+}
+function lockBannerBass(){
+  bannerBassUnlocked=false;
+  try{localStorage.removeItem(BANNER_BASS_UNLOCK_STORAGE_KEY);localStorage.removeItem(BANNER_BASS_KEY_STORAGE_KEY);}catch(e){}
+  updateBannerBassState();
+}
+function loadBannerBassState(){
+  try{
+    bannerBassUnlocked=localStorage.getItem(BANNER_BASS_UNLOCK_STORAGE_KEY)==='1';
+    const k=localStorage.getItem(BANNER_BASS_KEY_STORAGE_KEY);
+    if(k&&$('bannerBassKeyInput')&&!$('bannerBassKeyInput').value)$('bannerBassKeyInput').value=k;
+  }catch(e){bannerBassUnlocked=false;}
+  updateBannerBassState();
+}
+function openBannerBassCheckout(){
+  if(!STRIPE_CHECKOUT_ENABLED||!BANNER_BASS_STRIPE_PRICE_ID){
+    alert('Banner Bass checkout is not live yet — Stripe is not connected. $5 one-time lifetime add-on. No payment is taken.');
+    return;
+  }
+  alert('Banner Bass checkout would open Stripe Checkout here (Price '+BANNER_BASS_STRIPE_PRICE_ID+').');
+}
+function updateGoogleAuthState(msg){
+  note($('googleAuthState'),googleUser?('signed in as '+(googleUser.email||googleUser.name||'Google user')):(msg||'not signed in'));
+  const s=$('googleAuthState');if(s)s.style.color=googleUser?'#9dffb2':'#9fa7bf';
+  if($('googleSignInBtn'))$('googleSignInBtn').style.display=googleUser?'none':'';
+  if($('googleSignInSlot'))$('googleSignInSlot').style.display=googleUser?'none':'';
+  if($('googleSignOutBtn'))$('googleSignOutBtn').style.display=googleUser?'':'none';
+}
+function handleGoogleCredential(response){
+  try{
+    const payload=JSON.parse(atob((response.credential.split('.')[1]||'').replace(/-/g,'+').replace(/_/g,'/')));
+    googleUser={name:payload.name||'',email:payload.email||'',picture:payload.picture||''};
+    try{localStorage.setItem(GOOGLE_USER_STORAGE_KEY,JSON.stringify(googleUser));}catch(e){}
+    updateGoogleAuthState();
+  }catch(e){alert('Google sign-in failed to read the account. Try again.');}
+}
+function initGoogleAuth(){
+  if(!GOOGLE_OAUTH_CLIENT_ID){
+    alert('Google sign-in is not configured yet — add your Google OAuth client ID.');
+    updateGoogleAuthState('Google sign-in not configured yet — add your OAuth client ID');
+    return;
+  }
+  if(typeof google==='undefined'||!google.accounts||!google.accounts.id){
+    alert('Google sign-in library did not load (offline?). Check connection and retry.');
+    updateGoogleAuthState('Google sign-in library did not load');
+    return;
+  }
+  google.accounts.id.initialize({client_id:GOOGLE_OAUTH_CLIENT_ID,callback:handleGoogleCredential});
+  if($('googleSignInSlot')){google.accounts.id.renderButton($('googleSignInSlot'),{theme:'outline',size:'medium',text:'signin_with'});$('googleSignInSlot').style.display='';}
+  if($('googleSignInBtn'))$('googleSignInBtn').style.display='none';
+  updateGoogleAuthState();
+}
+function signOutGoogle(){
+  googleUser=null;
+  try{localStorage.removeItem(GOOGLE_USER_STORAGE_KEY);}catch(e){}
+  try{if(typeof google!=='undefined'&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect();}catch(e){}
+  updateGoogleAuthState();
+}
+function loadGoogleAuthState(){
+  try{const raw=localStorage.getItem(GOOGLE_USER_STORAGE_KEY);googleUser=raw?JSON.parse(raw):null;}catch(e){googleUser=null;}
+  updateGoogleAuthState();
+}
+$('bannerBassBuyBtn').onclick=openBannerBassCheckout;
+$('bannerBassUnlockBtn').onclick=unlockBannerBass;
+$('bannerBassLockBtn').onclick=lockBannerBass;
+$('googleSignInBtn').onclick=initGoogleAuth;
+$('googleSignOutBtn').onclick=signOutGoogle;
+loadBannerBassState();
+loadGoogleAuthState();
+</script>
+</body>
+</html>

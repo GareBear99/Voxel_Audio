@@ -90,6 +90,10 @@ Planned USD tiers:
 - **$3 USD/month** — 99 server FFmpeg exports/month.
 - **$7 USD/month** — unlimited no-watermark browser Record exports and unlimited no-watermark server FFmpeg exports.
 
+Planned USD add-on:
+
+- **Banner Bass — $5 USD one-time (lifetime)** — one-time purchase, lifetime entitlement, no subscription. License-key unlock + Google OAuth sign-in. The exact Banner Bass feature is still being defined — see `docs/BANNER_BASS.md`. Public page: `https://garebear99.github.io/Voxel_Audio/banner-bass.html`.
+
 
 ## Free and paid export positioning
 

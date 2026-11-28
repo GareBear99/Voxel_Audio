@@ -6,6 +6,7 @@
 <meta name="description" content="Voxel Audio is a no-server local audio visualizer, browser record exporter, and FFmpeg MP4 render kit builder for songs and albums."/>
 <meta name="theme-color" content="#28e7ff"/>
 <title>Voxel Audio — No-Server Local Visualizer + Record Export</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{
   --panel:#050814cc;--text:#f2e8ff;--muted:#9fa7bf;
@@ -170,7 +171,7 @@ body.hub-clean .bootDiag.active{display:block!important}
 <canvas id="c"></canvas><img id="floatingImage" alt="bound visual"/>
 <div class="panel leftpanel"><h3>Unified Audio Directory Status</h3><div class="mono" id="statusText"></div><div class="pathbar" id="pathBar"></div><div class="notice">Open or drag/drop a folder anywhere. Every detected playable audio file becomes a voxel. Click any voxel or track row to play. Drag an image onto a voxel or use “Bind Image To Selected”.</div></div>
 <div class="panel rightpanel" id="rightPanel"><div><h3>Browser Hub</h3><div class="small" id="folderSummary">No folder loaded yet.</div></div><div><h3>Audio Files</h3><div id="trackList"></div></div><div><h3>Image Binding</h3><div class="small">Select a track, then upload an image or drag/drop one onto the track voxel. The image floats and reacts when that file plays.</div></div></div>
-<div class="panel bottomleft"><div class="footerline"><span class="badge">NO-SERVER</span><span class="badge">USD TIERS: $0/$3/$7</span><span class="badge">VALIDATOR</span><span id="validatorState">WAITING_FOLDER</span><span id="viewFooter">view=icon</span><span class="badge" id="qualityFooter">quality=auto</span><span class="badge" id="hubFooter">hub=visible</span><span class="badge" id="seedFooter">seed=F1B49B1CB10D6FED</span><span class="badge" id="depthFooter">depth=root</span><span class="badge" id="searchFooter">search=all</span><span class="badge" id="nowPlaying">now=none</span></div></div>
+<div class="panel bottomleft"><div class="footerline"><span class="badge">NO-SERVER</span><span class="badge">USD TIERS: $0/$3/$7</span><span class="badge">BANNER BASS $5 LIFETIME</span><span class="badge">VALIDATOR</span><span id="validatorState">WAITING_FOLDER</span><span id="viewFooter">view=icon</span><span class="badge" id="qualityFooter">quality=auto</span><span class="badge" id="hubFooter">hub=visible</span><span class="badge" id="seedFooter">seed=F1B49B1CB10D6FED</span><span class="badge" id="depthFooter">depth=root</span><span class="badge" id="searchFooter">search=all</span><span class="badge" id="nowPlaying">now=none</span></div></div>
 <div class="dropHint" id="dropHint">Drag/drop a folder anywhere to load its audio. Drag an image directly onto a voxel to bind it to that audio file; drop an image anywhere else to bind to the selected/current track.</div>
 <div class="panel hovercard" id="hoverCard"><div class="hoverTitle" id="hoverTitle">object</div><div class="hoverGrid" id="hoverGrid"></div></div>
 
@@ -241,6 +242,7 @@ body.hub-clean .bootDiag.active{display:block!important}
         <button data-route="bindingmaps">Binding Maps</button>
         <button data-route="watermark">Watermark Policy</button>
         <button data-route="pro">Pro Version</button>
+        <button data-route="bannerbass">Banner Bass — $5 Lifetime</button>
         <button data-route="release">Release Notes</button>
       </nav>
       <section class="docsContent" id="docsContent" tabindex="0"></section>
@@ -265,7 +267,7 @@ body.hub-clean .bootDiag.active{display:block!important}
 
 <div class="exportPanel" id="exportPanel">
   <div class="exportTop"><div class="exportTitle">Deterministic Render Kit</div><div class="small" id="exportState">ready</div></div>
-  <div class="small" id="exportInfo">Primary path builds a deterministic FFmpeg MP4 render kit that renders faster than realtime while preserving normal song speed. Optional browser Record Export records locally at normal 1x song speed. MP4 is available when the browser can mux the captured audio correctly; WebM remains the fallback. Build MP4 Kit is still the safest final MP4 path. Planned USD tiers: Free = watermarked browser Record exports, 5/week. $3 USD/month = 99 server FFmpeg exports/month. $7 USD/month = unlimited no-watermark Record + server FFmpeg exports.</div>
+  <div class="small" id="exportInfo">Primary path builds a deterministic FFmpeg MP4 render kit that renders faster than realtime while preserving normal song speed. Optional browser Record Export records locally at normal 1x song speed. MP4 is available when the browser can mux the captured audio correctly; WebM remains the fallback. Build MP4 Kit is still the safest final MP4 path. Planned USD tiers: Free = watermarked browser Record exports, 5/week. $3 USD/month = 99 server FFmpeg exports/month. $7 USD/month = unlimited no-watermark Record + server FFmpeg exports. Banner Bass: $5 USD one-time lifetime add-on (see Banner Bass docs).</div>
   <label class="exportNameBox"><span>Song name</span><input id="exportTitleInput" type="text" placeholder="auto-filled from selected file"/></label>
   <label class="exportNameBox"><span>Artist</span><input id="exportArtistInput" type="text" maxlength="36" placeholder="required artist name, max 36 chars"/></label>
   <label class="exportNameBox"><span>Feat</span><input id="exportFeatInput" type="text" maxlength="36" placeholder="optional featured artist"/></label>
@@ -274,6 +276,9 @@ body.hub-clean .bootDiag.active{display:block!important}
   <label class="exportNameBox"><span>Admin name</span><input id="adminNameInput" type="text" placeholder="optional admin/operator name"/></label>
   <label class="exportNameBox"><span>Admin key</span><input id="adminKeyInput" type="password" placeholder="local admin watermark unlock"/></label>
   <div class="exportActions"><button class="miniBtn" id="adminUnlockBtn">Unlock No-Watermark</button><button class="miniBtn" id="adminLockBtn">Lock Watermark</button><span class="small" id="adminWatermarkState">watermark on</span></div>
+  <div class="exportActions"><span id="googleSignInSlot"></span><button class="miniBtn" id="googleSignInBtn">Sign in with Google</button><button class="miniBtn" id="googleSignOutBtn" style="display:none">Sign out</button><span class="small" id="googleAuthState">not signed in</span></div>
+  <label class="exportNameBox"><span>Banner Bass license key</span><input id="bannerBassKeyInput" type="password" placeholder="license key from your $5 purchase"/></label>
+  <div class="exportActions"><button class="miniBtn" id="bannerBassBuyBtn">Get Banner Bass — $5 Lifetime</button><button class="miniBtn" id="bannerBassUnlockBtn">Unlock with License Key</button><button class="miniBtn" id="bannerBassLockBtn">Lock Banner Bass</button><span class="small" id="bannerBassState">Banner Bass locked</span></div>
   <div class="exportBar"><div class="exportFill" id="exportFill"></div></div>
   <div class="exportReason" id="exportReason">Reason: none yet.</div>
   <pre class="exportLog" id="exportLog" aria-label="export run log"></pre>
@@ -305,10 +310,10 @@ body.hub-clean .bootDiag.active{display:block!important}
 */
 (()=>{
 const canvas=document.getElementById('c'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true}),waveCanvas=document.getElementById('waveCanvas'),wctx=waveCanvas.getContext('2d',{alpha:false,desynchronized:true}),bootDiag=document.getElementById('bootDiag');
-const statusText=document.getElementById('statusText'),trackList=document.getElementById('trackList'),hoverCard=document.getElementById('hoverCard'),hoverTitle=document.getElementById('hoverTitle'),hoverGrid=document.getElementById('hoverGrid'),rightPanel=document.getElementById('rightPanel'),seedInput=document.getElementById('seedInput'),seedFooter=document.getElementById('seedFooter'),mainViewBtn=document.getElementById('mainViewBtn'),themeBtn=document.getElementById('themeBtn'),qualityBtn=document.getElementById('qualityBtn'),preflightBtn=document.getElementById('preflightBtn'),formatBtn=document.getElementById('formatBtn'),testExportBtn=document.getElementById('testExportBtn'),recordExportBtn=document.getElementById('recordExportBtn'),qualityFooter=document.getElementById('qualityFooter'),viewFooter=document.getElementById('viewFooter'),pathBar=document.getElementById('pathBar'),depthFooter=document.getElementById('depthFooter'),folderInput=document.getElementById('folderInput'),searchInput=document.getElementById('searchInput'),searchFooter=document.getElementById('searchFooter'),imageInput=document.getElementById('imageInput'),bindingInput=document.getElementById('bindingInput'),exportBindingsBtn=document.getElementById('exportBindingsBtn'),dockExportBindingsBtn=document.getElementById('dockExportBindingsBtn'),dockOpenBtn=document.getElementById('dockOpenBtn'),dockBindBtn=document.getElementById('dockBindBtn'),dockInfoBtn=document.getElementById('dockInfoBtn'),dockPreviewBtn=document.getElementById('dockPreviewBtn'),dockRecordBtn=document.getElementById('dockRecordBtn'),dockVaultBtn=document.getElementById('dockVaultBtn'),dockKitBtn=document.getElementById('dockKitBtn'),dockAlbumBtn=document.getElementById('dockAlbumBtn'),playBtn=document.getElementById('playBtn'),audio=document.getElementById('audio'),seek=document.getElementById('seek'),timeRead=document.getElementById('timeRead'),durRead=document.getElementById('durRead'),floatingImage=document.getElementById('floatingImage'),borderColor=document.getElementById('borderColor'),waveColor=document.getElementById('waveColor'),dropHint=document.getElementById('dropHint'),nowPlaying=document.getElementById('nowPlaying'),validatorState=document.getElementById('validatorState'),folderSummary=document.getElementById('folderSummary'),exportBtn=document.getElementById('exportBtn'),infoBtn=document.getElementById('infoBtn'),albumRouteBtn=document.getElementById('albumRouteBtn'),albumOverlay=document.getElementById('albumOverlay'),albumTitleInput=document.getElementById('albumTitleInput'),albumRouteInput=document.getElementById('albumRouteInput'),albumList=document.getElementById('albumList'),albumReason=document.getElementById('albumReason'),closeAlbumBtn=document.getElementById('closeAlbumBtn'),albumAddSelectedBtn=document.getElementById('albumAddSelectedBtn'),albumAddVisibleBtn=document.getElementById('albumAddVisibleBtn'),albumAddFolderBtn=document.getElementById('albumAddFolderBtn'),albumAddAllBtn=document.getElementById('albumAddAllBtn'),albumClearBtn=document.getElementById('albumClearBtn'),albumUseCurrentImageBtn=document.getElementById('albumUseCurrentImageBtn'),albumBuildBtn=document.getElementById('albumBuildBtn'),albumColorInput=document.getElementById('albumColorInput'),albumApplyColorAllBtn=document.getElementById('albumApplyColorAllBtn'),albumResetColorsBtn=document.getElementById('albumResetColorsBtn'),docsOverlay=document.getElementById('docsOverlay'),docsContent=document.getElementById('docsContent'),closeDocsBtn=document.getElementById('closeDocsBtn'),previewExportBtn=document.getElementById('previewExportBtn'),previewPanel=document.getElementById('previewPanel'),previewCanvas=document.getElementById('previewCanvas'),previewState=document.getElementById('previewState'),previewPlayBtn=document.getElementById('previewPlayBtn'),closePreviewBtn=document.getElementById('closePreviewBtn'),exportPanel=document.getElementById('exportPanel'),exportState=document.getElementById('exportState'),exportInfo=document.getElementById('exportInfo'),exportTitleInput=document.getElementById('exportTitleInput'),exportArtistInput=document.getElementById('exportArtistInput'),exportFeatInput=document.getElementById('exportFeatInput'),exportDescriptionInput=document.getElementById('exportDescriptionInput'),singleExportColorInput=document.getElementById('singleExportColorInput'),adminNameInput=document.getElementById('adminNameInput'),adminKeyInput=document.getElementById('adminKeyInput'),adminUnlockBtn=document.getElementById('adminUnlockBtn'),adminLockBtn=document.getElementById('adminLockBtn'),adminWatermarkState=document.getElementById('adminWatermarkState'),exportFill=document.getElementById('exportFill'),exportReason=document.getElementById('exportReason'),exportLog=document.getElementById('exportLog'),exportHistoryPanel=document.getElementById('exportHistoryPanel'),exportHistoryList=document.getElementById('exportHistoryList'),exportHistoryCount=document.getElementById('exportHistoryCount'),closeVaultBtn=document.getElementById('closeVaultBtn'),cancelExportBtn=document.getElementById('cancelExportBtn'),downloadLogBtn=document.getElementById('downloadLogBtn'),copyLogBtn=document.getElementById('copyLogBtn');
+const statusText=document.getElementById('statusText'),trackList=document.getElementById('trackList'),hoverCard=document.getElementById('hoverCard'),hoverTitle=document.getElementById('hoverTitle'),hoverGrid=document.getElementById('hoverGrid'),rightPanel=document.getElementById('rightPanel'),seedInput=document.getElementById('seedInput'),seedFooter=document.getElementById('seedFooter'),mainViewBtn=document.getElementById('mainViewBtn'),themeBtn=document.getElementById('themeBtn'),qualityBtn=document.getElementById('qualityBtn'),preflightBtn=document.getElementById('preflightBtn'),formatBtn=document.getElementById('formatBtn'),testExportBtn=document.getElementById('testExportBtn'),recordExportBtn=document.getElementById('recordExportBtn'),qualityFooter=document.getElementById('qualityFooter'),viewFooter=document.getElementById('viewFooter'),pathBar=document.getElementById('pathBar'),depthFooter=document.getElementById('depthFooter'),folderInput=document.getElementById('folderInput'),searchInput=document.getElementById('searchInput'),searchFooter=document.getElementById('searchFooter'),imageInput=document.getElementById('imageInput'),bindingInput=document.getElementById('bindingInput'),exportBindingsBtn=document.getElementById('exportBindingsBtn'),dockExportBindingsBtn=document.getElementById('dockExportBindingsBtn'),dockOpenBtn=document.getElementById('dockOpenBtn'),dockBindBtn=document.getElementById('dockBindBtn'),dockInfoBtn=document.getElementById('dockInfoBtn'),dockPreviewBtn=document.getElementById('dockPreviewBtn'),dockRecordBtn=document.getElementById('dockRecordBtn'),dockVaultBtn=document.getElementById('dockVaultBtn'),dockKitBtn=document.getElementById('dockKitBtn'),dockAlbumBtn=document.getElementById('dockAlbumBtn'),playBtn=document.getElementById('playBtn'),audio=document.getElementById('audio'),seek=document.getElementById('seek'),timeRead=document.getElementById('timeRead'),durRead=document.getElementById('durRead'),floatingImage=document.getElementById('floatingImage'),borderColor=document.getElementById('borderColor'),waveColor=document.getElementById('waveColor'),dropHint=document.getElementById('dropHint'),nowPlaying=document.getElementById('nowPlaying'),validatorState=document.getElementById('validatorState'),folderSummary=document.getElementById('folderSummary'),exportBtn=document.getElementById('exportBtn'),infoBtn=document.getElementById('infoBtn'),albumRouteBtn=document.getElementById('albumRouteBtn'),albumOverlay=document.getElementById('albumOverlay'),albumTitleInput=document.getElementById('albumTitleInput'),albumRouteInput=document.getElementById('albumRouteInput'),albumList=document.getElementById('albumList'),albumReason=document.getElementById('albumReason'),closeAlbumBtn=document.getElementById('closeAlbumBtn'),albumAddSelectedBtn=document.getElementById('albumAddSelectedBtn'),albumAddVisibleBtn=document.getElementById('albumAddVisibleBtn'),albumAddFolderBtn=document.getElementById('albumAddFolderBtn'),albumAddAllBtn=document.getElementById('albumAddAllBtn'),albumClearBtn=document.getElementById('albumClearBtn'),albumUseCurrentImageBtn=document.getElementById('albumUseCurrentImageBtn'),albumBuildBtn=document.getElementById('albumBuildBtn'),albumColorInput=document.getElementById('albumColorInput'),albumApplyColorAllBtn=document.getElementById('albumApplyColorAllBtn'),albumResetColorsBtn=document.getElementById('albumResetColorsBtn'),docsOverlay=document.getElementById('docsOverlay'),docsContent=document.getElementById('docsContent'),closeDocsBtn=document.getElementById('closeDocsBtn'),previewExportBtn=document.getElementById('previewExportBtn'),previewPanel=document.getElementById('previewPanel'),previewCanvas=document.getElementById('previewCanvas'),previewState=document.getElementById('previewState'),previewPlayBtn=document.getElementById('previewPlayBtn'),closePreviewBtn=document.getElementById('closePreviewBtn'),exportPanel=document.getElementById('exportPanel'),exportState=document.getElementById('exportState'),exportInfo=document.getElementById('exportInfo'),exportTitleInput=document.getElementById('exportTitleInput'),exportArtistInput=document.getElementById('exportArtistInput'),exportFeatInput=document.getElementById('exportFeatInput'),exportDescriptionInput=document.getElementById('exportDescriptionInput'),singleExportColorInput=document.getElementById('singleExportColorInput'),adminNameInput=document.getElementById('adminNameInput'),adminKeyInput=document.getElementById('adminKeyInput'),adminUnlockBtn=document.getElementById('adminUnlockBtn'),adminLockBtn=document.getElementById('adminLockBtn'),adminWatermarkState=document.getElementById('adminWatermarkState'),bannerBassKeyInput=document.getElementById('bannerBassKeyInput'),bannerBassBuyBtn=document.getElementById('bannerBassBuyBtn'),bannerBassUnlockBtn=document.getElementById('bannerBassUnlockBtn'),bannerBassLockBtn=document.getElementById('bannerBassLockBtn'),bannerBassState=document.getElementById('bannerBassState'),googleSignInSlot=document.getElementById('googleSignInSlot'),googleSignInBtn=document.getElementById('googleSignInBtn'),googleSignOutBtn=document.getElementById('googleSignOutBtn'),googleAuthState=document.getElementById('googleAuthState'),exportFill=document.getElementById('exportFill'),exportReason=document.getElementById('exportReason'),exportLog=document.getElementById('exportLog'),exportHistoryPanel=document.getElementById('exportHistoryPanel'),exportHistoryList=document.getElementById('exportHistoryList'),exportHistoryCount=document.getElementById('exportHistoryCount'),closeVaultBtn=document.getElementById('closeVaultBtn'),cancelExportBtn=document.getElementById('cancelExportBtn'),downloadLogBtn=document.getElementById('downloadLogBtn'),copyLogBtn=document.getElementById('copyLogBtn');
 const QUALITY={lite:{fps:18,waveFps:12,audioFps:18,dpr:.85,maxIcon:120,maxWeb:32,maxLinks:24,bars:20,waveStep:32,grid:96,shadow:false,labels:false,sections:false,analyserFft:256,floatMs:110},eco:{fps:24,waveFps:18,audioFps:24,dpr:1,maxIcon:220,maxWeb:72,maxLinks:60,bars:32,waveStep:16,grid:72,shadow:false,labels:false,sections:false,analyserFft:512,floatMs:80},auto:{fps:36,waveFps:24,audioFps:30,dpr:1.15,maxIcon:520,maxWeb:160,maxLinks:150,bars:48,waveStep:10,grid:48,shadow:false,labels:true,sections:true,analyserFft:1024,floatMs:45},high:{fps:60,waveFps:45,audioFps:45,dpr:1.5,maxIcon:1200,maxWeb:360,maxLinks:420,bars:80,waveStep:5,grid:28,shadow:true,labels:true,sections:true,analyserFft:2048,floatMs:0}};let qualityMode='auto',Q=QUALITY.auto;let w=0,h=0,dpr=1,waveW=0,waveH=0,lastFrame=0,lastWaveFrame=0,lastAudioFrame=0,lastDomUpdate=0,lastCssUpdate=0,lastHoverMove=0,lastFloatUpdate=0,lastQualityShift=0,frameCostAvg=0,frameCostSamples=0,tracks=[],objects=[],objectMap=new Map(),sections=[],webNodes=[],webLinks=[],registryLabels=[],CATEGORY_COLORS={},visibleCache=[],visibleSectionCache=[],visibleIdSet=new Set(),folderVisibleCounts=new Map(),seedHex='F1B49B1CB10D6FED',mainView='icon',theme='dark',hubVisible=true,focusedFolder=null,focusedObjectId=null,hovered=null,zoom=1,panX=0,panY=0,dragging=false,lastX=0,lastY=0,tNow=0,currentTrack=null,currentUrl=null,searchQuery='';let bgCanvas=null,bgCtx=null,bgKey='';
 let audioContext,analyser,source,freqData,timeData,beat=0,beatHold=0,lastEnergy=0,energy=0,bass=0,mid=0,treble=0,waveHex='#28e7ff',borderHex='#bc7cff';
-let exporting=false,exportCancel=false,exportRecorder=null,exportChunks=[],exportCanvas=null,exportCtx=null,exportRaf=0,exportStartWall=0,exportAudioDestination=null,exportMime='video/webm',exportLogLines=[],lastExportBlobUrl=null,exportFormatPreference='auto',exportMaxSeconds=null,kitSpeedPreset='fast',sessionExportHistory=[],adminWatermarkUnlocked=false,singleExportColorOverride='',singleExportColorManual=false,previewActive=false,previewImage=null,previewCtx=null,previewRaf=0,previewStartWall=0,previewScrollTrackId='',exportWaveSmooth=null,exportBarSmooth=null,exportLastSmoothTrack=null,albumRouteIds=[],albumFallbackImageTrackId=null,albumColorOverrides=new Map();
+let exporting=false,exportCancel=false,exportRecorder=null,exportChunks=[],exportCanvas=null,exportCtx=null,exportRaf=0,exportStartWall=0,exportAudioDestination=null,exportMime='video/webm',exportLogLines=[],lastExportBlobUrl=null,exportFormatPreference='auto',exportMaxSeconds=null,kitSpeedPreset='fast',sessionExportHistory=[],adminWatermarkUnlocked=false,bannerBassUnlocked=false,singleExportColorOverride='',singleExportColorManual=false,previewActive=false,previewImage=null,previewCtx=null,previewRaf=0,previewStartWall=0,previewScrollTrackId='',exportWaveSmooth=null,exportBarSmooth=null,exportLastSmoothTrack=null,albumRouteIds=[],albumFallbackImageTrackId=null,albumColorOverrides=new Map();
 const TAU=Math.PI*2,AUDIO_EXT=/\.(mp3|wav|ogg|m4a|aac|flac|opus|webm)$/i;
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.lineTo(x+w-r,y);this.quadraticCurveTo(x+w,y,x+w,y+r);this.lineTo(x+w,y+h-r);this.quadraticCurveTo(x+w,y+h,x+w-r,y+h);this.lineTo(x+r,y+h);this.quadraticCurveTo(x,y+h,x,y+h-r);this.lineTo(x,y+r);this.quadraticCurveTo(x,y,x+r,y);return this}}
 
@@ -1008,6 +1013,134 @@ function loadAdminWatermarkState(){
 }
 
 
+/* Banner Bass ($5 lifetime add-on) + Google Auth scaffold — v1.8.17.
+   Banner Bass exact feature/behavior is NOT defined yet (see docs/BANNER_BASS.md).
+   This block ships the entitlement + purchase-flow + sign-in scaffolding only:
+   a $5 one-time add-on unlockable with a license key, a Stripe-ready checkout
+   stub (disabled until Stripe is connected), and Google Identity Services
+   sign-in (needs a Google OAuth client ID). No live charges. Production
+   license verification must happen server-side — the local key check below
+   is a development scaffold, same pattern as the admin watermark unlock. */
+const BANNER_BASS_PRICE_USD=5;
+const BANNER_BASS_LICENSE_KEY='VOXEL-AUDIO-BANNER-BASS';
+const BANNER_BASS_UNLOCK_STORAGE_KEY='voxel_audio_banner_bass_unlocked_v1';
+const BANNER_BASS_KEY_STORAGE_KEY='voxel_audio_banner_bass_key_v1';
+const STRIPE_CHECKOUT_ENABLED=false; // Set true + add the Price ID below once Stripe is connected.
+const BANNER_BASS_STRIPE_PRICE_ID=''; // TODO: Stripe Price ID for the $5 one-time Banner Bass add-on.
+const GOOGLE_OAUTH_CLIENT_ID=''; // TODO: paste your Google Cloud OAuth 2.0 client ID here.
+const GOOGLE_USER_STORAGE_KEY='voxel_audio_google_user_v1';
+let googleUser=null;
+function isValidBannerBassKey(key){
+  return (key||'').trim()===BANNER_BASS_LICENSE_KEY;
+}
+function updateBannerBassState(){
+  if(bannerBassState){
+    bannerBassState.textContent=bannerBassUnlocked?'Banner Bass unlocked — $5 lifetime add-on active':'Banner Bass locked — $5 lifetime add-on';
+    bannerBassState.style.color=bannerBassUnlocked?'#9dffb2':'#aeb8d8';
+  }
+}
+function unlockBannerBass(){
+  const key=(bannerBassKeyInput&&bannerBassKeyInput.value?bannerBassKeyInput.value.trim():'');
+  if(isValidBannerBassKey(key)){
+    bannerBassUnlocked=true;
+    try{
+      localStorage.setItem(BANNER_BASS_UNLOCK_STORAGE_KEY,'1');
+      localStorage.setItem(BANNER_BASS_KEY_STORAGE_KEY,key);
+    }catch(e){}
+    updateBannerBassState();
+    showBootDiag('Banner Bass unlocked. $5 lifetime add-on is active on this browser.');
+    validatorState.textContent='BANNER_BASS_UNLOCKED';
+    setExportReason('Banner Bass active.','Banner Bass $5 lifetime add-on is unlocked for this local session/browser. The exact Banner Bass feature is still being defined — see docs/BANNER_BASS.md.');
+  }else{
+    bannerBassUnlocked=false;
+    updateBannerBassState();
+    showBootDiag('Banner Bass key rejected. The add-on stays locked.',true);
+    validatorState.textContent='BANNER_BASS_KEY_REJECTED';
+    setExportReason('Banner Bass key rejected.','Enter the license key from your $5 Banner Bass purchase to unlock it on this browser.');
+  }
+}
+function lockBannerBass(){
+  bannerBassUnlocked=false;
+  try{localStorage.removeItem(BANNER_BASS_UNLOCK_STORAGE_KEY);localStorage.removeItem(BANNER_BASS_KEY_STORAGE_KEY)}catch(e){}
+  updateBannerBassState();
+  showBootDiag('Banner Bass locked back. The add-on is disabled for this browser.');
+  validatorState.textContent='BANNER_BASS_LOCKED';
+}
+function loadBannerBassState(){
+  try{
+    bannerBassUnlocked=localStorage.getItem(BANNER_BASS_UNLOCK_STORAGE_KEY)==='1';
+    const k=localStorage.getItem(BANNER_BASS_KEY_STORAGE_KEY);
+    if(k&&bannerBassKeyInput&&!bannerBassKeyInput.value)bannerBassKeyInput.value=k;
+  }catch(e){bannerBassUnlocked=false}
+  updateBannerBassState();
+}
+function openBannerBassCheckout(){
+  if(!STRIPE_CHECKOUT_ENABLED||!BANNER_BASS_STRIPE_PRICE_ID){
+    showBootDiag('Banner Bass checkout is not live yet — Stripe is not connected. $5 one-time lifetime add-on. No payment is taken.',true);
+    setExportReason('Banner Bass checkout not live yet.','Stripe is not connected yet. Once Stripe is wired (Price ID for the $5 one-time add-on), this button opens Stripe Checkout. License-key unlock works now for testing.');
+    openDocs('bannerbass');
+    return;
+  }
+  showBootDiag('Banner Bass checkout would open Stripe Checkout here (Price '+BANNER_BASS_STRIPE_PRICE_ID+').');
+}
+function updateGoogleAuthState(note){
+  if(googleAuthState){
+    googleAuthState.textContent=googleUser?('signed in as '+(googleUser.email||googleUser.name||'Google user')):(note||'not signed in');
+    googleAuthState.style.color=googleUser?'#9dffb2':'#aeb8d8';
+  }
+  if(googleSignInBtn)googleSignInBtn.style.display=googleUser?'none':'';
+  if(googleSignInSlot)googleSignInSlot.style.display=googleUser?'none':'';
+  if(googleSignOutBtn)googleSignOutBtn.style.display=googleUser?'':'none';
+}
+function handleGoogleCredential(response){
+  try{
+    const payload=JSON.parse(atob((response.credential.split('.')[1]||'').replace(/-/g,'+').replace(/_/g,'/')));
+    googleUser={name:payload.name||'',email:payload.email||'',picture:payload.picture||''};
+    try{localStorage.setItem(GOOGLE_USER_STORAGE_KEY,JSON.stringify(googleUser))}catch(e){}
+    updateGoogleAuthState();
+    showBootDiag('Signed in with Google as '+(googleUser.email||googleUser.name||'user')+'.');
+    validatorState.textContent='GOOGLE_SIGNED_IN';
+  }catch(e){
+    showBootDiag('Google sign-in failed to read the account. Try again.',true);
+  }
+}
+function initGoogleAuth(){
+  if(!GOOGLE_OAUTH_CLIENT_ID){
+    showBootDiag('Google sign-in is not configured yet — add your Google OAuth client ID (GOOGLE_OAUTH_CLIENT_ID).',true);
+    updateGoogleAuthState('Google sign-in not configured yet — add your OAuth client ID');
+    return;
+  }
+  if(typeof google==='undefined'||!google.accounts||!google.accounts.id){
+    showBootDiag('Google sign-in library did not load (offline?). Check connection and retry.',true);
+    updateGoogleAuthState('Google sign-in library did not load');
+    return;
+  }
+  google.accounts.id.initialize({client_id:GOOGLE_OAUTH_CLIENT_ID,callback:handleGoogleCredential});
+  if(googleSignInSlot){
+    google.accounts.id.renderButton(googleSignInSlot,{theme:'outline',size:'medium',text:'signin_with'});
+    googleSignInSlot.style.display='';
+  }
+  if(googleSignInBtn)googleSignInBtn.style.display='none';
+  updateGoogleAuthState();
+}
+function signOutGoogle(){
+  googleUser=null;
+  try{localStorage.removeItem(GOOGLE_USER_STORAGE_KEY)}catch(e){}
+  try{if(typeof google!=='undefined'&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}
+  updateGoogleAuthState();
+  showBootDiag('Signed out of Google.');
+  validatorState.textContent='GOOGLE_SIGNED_OUT';
+}
+function loadGoogleAuthState(){
+  try{
+    const raw=localStorage.getItem(GOOGLE_USER_STORAGE_KEY);
+    googleUser=raw?JSON.parse(raw):null;
+  }catch(e){googleUser=null}
+  updateGoogleAuthState();
+}
+/* end Banner Bass + Google Auth */
+
+
 
 function runExportCrosscheck(){
   const tr=getSelectedPlayableTrack();
@@ -1021,6 +1154,7 @@ function runExportCrosscheck(){
   if(artist) lines.push('✓ Artist locked: '+artist+' ('+artist.length+'/36)');
   else lines.push('✗ Artist name required before Preview/Record/MP4 Kit.');
   lines.push(adminWatermarkUnlocked?'✓ Admin clean export: watermark removed.':'• Watermark active: enter Admin name/key to remove.');
+  lines.push(bannerBassUnlocked?'✓ Banner Bass unlocked ($5 lifetime add-on).':'• Banner Bass add-on ($5 lifetime): see Banner Bass docs.');
   lines.push('• Export color: '+getTrackExportColor(tr)+(singleExportColorManual?' (manual override)':' (selected voxel)'));
   const ok=tr&&tr.file&&trackHasBoundImage(tr)&&!!artist;
   setExportReason(ok?'Crosscheck passed.':'Crosscheck needs attention.',lines.join('\n'));
@@ -1758,6 +1892,7 @@ async function buildDeterministicRenderKit(){
     exportFeat:getExportFeat(),
     adminName:getAdminName(),
     adminNoWatermarkUnlocked:adminWatermarkUnlocked,
+    bannerBassUnlocked:bannerBassUnlocked,
     folder:tr.folder,
     audioFile:audioName,
     imageFile:imageName,
@@ -1814,6 +1949,7 @@ function captureCurrentExportMeta(tr,type){
     color:getTrackExportColor(tr),
     adminName:getAdminName(),
     adminNoWatermarkUnlocked:adminWatermarkUnlocked,
+    bannerBassUnlocked:bannerBassUnlocked,
     maxSeconds:exportMaxSeconds
   };
 }
@@ -1994,7 +2130,8 @@ troubleshoot:{title:'Troubleshooting',html:`<h3>Blank scene</h3><ul><li>Clear Se
 album:{title:'Album Route Builder',html:`<p>Album Route Builder is active in this build. It can collect tracks from selected song, visible/search results, current folder, or all loaded tracks, regardless of which folder route they came from.</p><ul><li>Open <code>Album Route</code>.</li><li>Add selected, visible/search, current folder, or all loaded.</li><li>Set an album title and route name.</li><li>Bind per-track covers or set the current image as fallback cover.</li><li>Click <code>Build Full Album Kit</code>.</li><li>Run <code>render_album_ffmpeg.sh</code> or <code>render_album_ffmpeg.bat</code>.</li></ul><p>Each track uses its own voxel RGB color by default, but Album Route lets you override per-track colors or apply one color to the whole album.</p>`},
 bindingmaps:{title:'Binding Maps',html:`<p>Export Bindings downloads a JSON map of track path, title, color, and image filename metadata. Import Bindings matches loaded tracks by path/name and restores metadata where possible.</p><p>Browser security may require rebinding actual image files because pages cannot silently reload arbitrary local file blobs.</p>`},
 watermark:{title:'Watermark Policy',html:`<p>The local/free Browser Record path includes a visible Voxel Audio watermark scaffold.</p><ul><li>Free: watermarked browser Record exports, 5/week once accounts exist.</li><li>$3 USD/month: 99 server FFmpeg exports/month.</li><li>$7 USD/month: unlimited no-watermark Record + server FFmpeg exports.</li></ul><p>Account entitlement checks will control watermark removal later.</p>`},
-pro:{title:'Pricing / Accounts Plan',html:`<p><strong>Voxel Audio</strong> is planned as a 3-tier USD export model once Google OAuth, Stripe, and server FFmpeg rendering are connected.</p><h3>Free account</h3><ul><li><strong>$0 USD</strong></li><li>Browser Record exports</li><li>Watermark on free exports</li><li>5 exports/week once accounts are released</li><li>Local folder playback, search, image binding, and preview remain available</li></ul><h3>Server FFmpeg tier</h3><ul><li><strong>$3 USD/month</strong></li><li>99 server FFmpeg exports/month</li><li>Server-side MP4 rendering powered by FFmpeg</li><li>Google OAuth login planned</li><li>Stripe subscription integration planned</li></ul><h3>Unlimited Creator tier</h3><ul><li><strong>$7 USD/month</strong></li><li>Unlimited no-watermark browser Record exports</li><li>Unlimited no-watermark server FFmpeg exports</li><li>Best fit for creators releasing visualizers regularly</li></ul><p>Until the server/account layer is built, the no-server local build remains the baseline app.</p>`},
+pro:{title:'Pricing / Accounts Plan',html:`<p><strong>Voxel Audio</strong> is planned as a 3-tier USD export model once Google OAuth, Stripe, and server FFmpeg rendering are connected.</p><h3>Free account</h3><ul><li><strong>$0 USD</strong></li><li>Browser Record exports</li><li>Watermark on free exports</li><li>5 exports/week once accounts are released</li><li>Local folder playback, search, image binding, and preview remain available</li></ul><h3>Server FFmpeg tier</h3><ul><li><strong>$3 USD/month</strong></li><li>99 server FFmpeg exports/month</li><li>Server-side MP4 rendering powered by FFmpeg</li><li>Google OAuth login planned</li><li>Stripe subscription integration planned</li></ul><h3>Unlimited Creator tier</h3><ul><li><strong>$7 USD/month</strong></li><li>Unlimited no-watermark browser Record exports</li><li>Unlimited no-watermark server FFmpeg exports</li><li>Best fit for creators releasing visualizers regularly</li><li>Banner Bass add-on: $5 USD one-time lifetime (see Banner Bass docs).</li></ul><p>Until the server/account layer is built, the no-server local build remains the baseline app.</p>`},
+bannerbass:{title:'Banner Bass — $5 Lifetime Add-on',html:`<p><strong>Banner Bass</strong> is a one-time <strong>$5 USD</strong> lifetime add-on for Voxel Audio. Pay once, keep it forever — no subscription.</p><h3>What it unlocks</h3><p>The exact Banner Bass feature is still being defined. This build ships the purchase + license-key + Google sign-in scaffolding so the add-on can go live once the feature is defined and Stripe is connected. Nothing about the feature itself is final yet.</p><h3>How to get it</h3><ol><li>Sign in with Google (export panel).</li><li>Click <strong>Get Banner Bass — $5 Lifetime</strong>. Checkout opens once Stripe is connected — until then no payment is taken.</li><li>Enter the license key from your purchase to unlock it on this browser.</li></ol><p>Public page: <code>https://garebear99.github.io/Voxel_Audio/banner-bass.html</code></p>`},
 release:{title:'Release Notes',html:`<ul><li>Live Export Preview added.</li><li>Export waveform smoothing added for less choppy visual motion.</li><li>Panel fit and Recenter added.</li><li>Song name export input added.</li><li>Voxel RGB color drives export accent color and app accent color when a song is selected.</li><li>Album Route Builder added for full-album FFmpeg kit export.</li><li>FFmpeg MP4 Kit is the final-output route.</li><li>Browser Record stays normal 1x song speed.</li><li>v1.8.16 keeps Lite mode, background caching, hidden-tab pause, Web Node draw caps, and adds recorder-input plus finished-blob playback validation before Browser Record downloads or Vault saves.</li></ul>`}
 };
 function openDocs(route='overview'){
@@ -2079,6 +2216,13 @@ function safeBindControls(){
   bind(dockExportBindingsBtn,exportBindingMap,'dockExportBindingsBtn');
   if(bindingInput)bindingInput.onchange=()=>importBindingMapFile(bindingInput.files&&bindingInput.files[0]);
   if(exportBindingsBtn)exportBindingsBtn.onclick=exportBindingMap;
+  bind(adminUnlockBtn,unlockAdminWatermark,'adminUnlockBtn');
+  bind(adminLockBtn,lockAdminWatermark,'adminLockBtn');
+  bind(bannerBassBuyBtn,openBannerBassCheckout,'bannerBassBuyBtn');
+  bind(bannerBassUnlockBtn,unlockBannerBass,'bannerBassUnlockBtn');
+  bind(bannerBassLockBtn,lockBannerBass,'bannerBassLockBtn');
+  bind(googleSignInBtn,initGoogleAuth,'googleSignInBtn');
+  bind(googleSignOutBtn,signOutGoogle,'googleSignOutBtn');
 }
 
 function setHubVisible(next){hubVisible=next;document.body.classList.toggle('hub-clean',!hubVisible);rightPanel.classList.toggle('hidden',!hubVisible);if(!hubVisible){hoverCard.style.display='none';dropHint.classList.remove('hot')}document.getElementById('hubToggleBtn').textContent='Hub: '+(hubVisible?'Visible':'Hidden');document.getElementById('hubFooter').textContent='hub='+(hubVisible?'visible':'hidden')}
@@ -2087,7 +2231,7 @@ searchInput.oninput=()=>{searchQuery=searchInput.value;hovered=null;refreshVisib
 document.getElementById('resetBtn').onclick=resetToStartupState;document.getElementById('recenterBtn').onclick=()=>{fitView();validatorState.textContent='RECENTERED';updateStatus(true)};document.getElementById('backBtn').onclick=backOutOfZoomOrFocus;document.getElementById('applySeedBtn').onclick=()=>{const n=(seedInput.value||'').trim().toUpperCase();if(n){seedHex=n;rebuild()}};document.getElementById('randomSeedBtn').onclick=()=>{seedHex=randomHexSeed();rebuild()};mainViewBtn.onclick=()=>{mainView=mainView==='icon'?'web':'icon';mainViewBtn.textContent='Current View: '+(mainView==='icon'?'Voxel Icon':'Web Node');viewFooter.textContent='view='+mainView;fitView()};themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';themeBtn.textContent='Theme: '+(theme==='dark'?'Dark':'Light');invalidateBackgroundCache()};qualityBtn.onclick=()=>{const order=['lite','eco','auto','high'];setQuality(order[(order.indexOf(qualityMode)+1)%order.length]);rebuild()};safeBindControls();exportBtn.onclick=buildDeterministicRenderKit;infoBtn.onclick=()=>openDocs('overview');albumRouteBtn.onclick=openAlbumRoute;closeAlbumBtn.onclick=closeAlbumRoute;albumAddSelectedBtn.onclick=()=>{const tr=currentTrack||objectById(focusedObjectId);if(tr)uniquePushAlbum([tr.id]);else albumReason.textContent='No selected track.'};albumAddVisibleBtn.onclick=()=>uniquePushAlbum(visibleCache.map(o=>o.id));albumAddFolderBtn.onclick=addCurrentFolderToAlbum;albumAddAllBtn.onclick=()=>uniquePushAlbum(objects.filter(o=>o.file).map(o=>o.id));albumClearBtn.onclick=()=>{albumRouteIds=[];renderAlbumRoute()};albumUseCurrentImageBtn.onclick=useCurrentImageAsAlbumFallback;albumApplyColorAllBtn.onclick=applyAlbumColorToAll;albumResetColorsBtn.onclick=resetAlbumColors;albumBuildBtn.onclick=buildAlbumKit;closeDocsBtn.onclick=closeDocs;docsOverlay.addEventListener('click',e=>{if(e.target===docsOverlay)closeDocs()});previewExportBtn.onclick=openExportPreview;previewPlayBtn.onclick=playPreviewTrack;closePreviewBtn.onclick=closeExportPreview;recordExportBtn.onclick=()=>startFullVideoExport(null);testExportBtn.onclick=()=>startFullVideoExport(10);const chainExportBtn=document.getElementById('chainExportBtn');if(chainExportBtn)chainExportBtn.onclick=runExportChainSmokeTest;formatBtn.onclick=cycleExportFormat;kitSpeedBtn.onclick=cycleKitSpeed;preflightBtn.onclick=()=>runExportPreflight(true);cancelExportBtn.onclick=cancelExport;downloadLogBtn.onclick=downloadRunLog;copyLogBtn.onclick=copyRunLog;document.getElementById('hubToggleBtn').onclick=()=>setHubVisible(!hubVisible);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAlbumRoute();closeDocs();closeExportPreview&&closeExportPreview()}});
 function governPerformance(cost,budget){if(!cost||!budget)return;frameCostAvg=frameCostAvg?frameCostAvg*.92+cost*.08:cost;frameCostSamples++;if(frameCostSamples<45||tNow-lastQualityShift<4500)return;const over=frameCostAvg>budget*.92;if(!over)return;if(qualityMode==='high'){lastQualityShift=tNow;setQuality('auto');showBootDiag('Performance governor moved High → Auto to keep playback smooth.');return}if(qualityMode==='auto'){lastQualityShift=tNow;setQuality('eco');showBootDiag('Performance governor moved Auto → Eco for smoother weak-hardware playback.');return}if(qualityMode==='eco'){lastQualityShift=tNow;setQuality('lite');showBootDiag('Performance governor moved Eco → Lite because frame cost stayed high.')}}
-function frame(t){requestAnimationFrame(frame);if(document.hidden)return;tNow=t;readAudio();if(t-lastFrame>=1000/Q.fps){lastFrame=t;const start=performance.now();mainView==='icon'?drawIconView():drawWebView();const cost=performance.now()-start;governPerformance(cost,1000/Q.fps);updateStatus(false)}if(t-lastWaveFrame>=1000/(Q.waveFps||Q.fps)){lastWaveFrame=t;drawWave()}}installAutoQuality();resize();rebuild();runStartupSelfTest();requestAnimationFrame(frame);
+function frame(t){requestAnimationFrame(frame);if(document.hidden)return;tNow=t;readAudio();if(t-lastFrame>=1000/Q.fps){lastFrame=t;const start=performance.now();mainView==='icon'?drawIconView():drawWebView();const cost=performance.now()-start;governPerformance(cost,1000/Q.fps);updateStatus(false)}if(t-lastWaveFrame>=1000/(Q.waveFps||Q.fps)){lastWaveFrame=t;drawWave()}}installAutoQuality();resize();rebuild();runStartupSelfTest();loadAdminWatermarkState();loadBannerBassState();loadGoogleAuthState();requestAnimationFrame(frame);
 })();
 </script>
 </body>

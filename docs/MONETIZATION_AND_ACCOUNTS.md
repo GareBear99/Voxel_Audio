@@ -33,6 +33,21 @@ All prices are **USD**.
 - Billing provider: Stripe.
 - Login provider: Google OAuth.
 
+## Banner Bass add-on
+
+- Price: $5 USD one-time (lifetime, no subscription).
+- Type: add-on, not a tier — it does not change any export quota.
+- Billing provider: Stripe one-time Checkout (not a subscription).
+- Login provider: Google OAuth.
+- Entitlement: license key issued on purchase; unlocked locally in the app and on the public GitHub.io page (`banner-bass.html`).
+- Feature: **not defined yet** — see `docs/BANNER_BASS.md`. The purchase flow, license-key unlock, and Google sign-in scaffolding are shipped; the exact Banner Bass feature still needs to be defined before the add-on goes live.
+
+```text
+price = 5 USD one-time
+entitlement = lifetime
+export_quota_change = none
+```
+
 ## Required backend components
 
 1. Google OAuth authentication.

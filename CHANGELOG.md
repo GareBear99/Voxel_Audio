@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.8.17 — Banner Bass $5 lifetime add-on + Google Auth scaffold (unreleased)
+
+- Added Banner Bass as a $5 USD one-time lifetime add-on: purchase-flow scaffold, license-key unlock in the export panel, and a public GitHub.io landing page (`banner-bass.html`). Checkout is Stripe-ready but disabled until Stripe is connected — no payment is taken.
+- Added Google Auth scaffold: Google Identity Services sign-in/sign-out in the export panel and on the Banner Bass page. Needs a Google OAuth client ID (`GOOGLE_OAUTH_CLIENT_ID`) before sign-in works.
+- Banner Bass entitlement (`bannerBassUnlocked`) is recorded in the MP4 kit manifest and vault record metadata.
+- Added `docs/BANNER_BASS.md`. The exact Banner Bass feature is NOT defined yet — the scaffolding ships so the add-on can go live once the feature is defined.
+- Fixed the admin watermark unlock buttons (`Unlock No-Watermark` / `Lock Watermark`): they were defined but never bound, and the saved unlock was never restored at boot. Both are now bound and loaded at startup.
+- Added `.nojekyll` for GitHub Pages.
+
 ## v1.8.16 — Playable Blob Gate + Comment Audit
 
 - Added a second self-validation gate: finished Browser Record blobs must load, report a sane duration, seek, and advance playback in a muted video element before the app downloads or saves them to the Vault.
