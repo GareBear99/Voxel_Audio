@@ -2234,5 +2234,6 @@ function governPerformance(cost,budget){if(!cost||!budget)return;frameCostAvg=fr
 function frame(t){requestAnimationFrame(frame);if(document.hidden)return;tNow=t;readAudio();if(t-lastFrame>=1000/Q.fps){lastFrame=t;const start=performance.now();mainView==='icon'?drawIconView():drawWebView();const cost=performance.now()-start;governPerformance(cost,1000/Q.fps);updateStatus(false)}if(t-lastWaveFrame>=1000/(Q.waveFps||Q.fps)){lastWaveFrame=t;drawWave()}}installAutoQuality();resize();rebuild();runStartupSelfTest();loadAdminWatermarkState();loadBannerBassState();loadGoogleAuthState();requestAnimationFrame(frame);
 })();
 </script>
+<script src="shared-ads.js" data-surface="voxel-audio" data-adsense="forbidden" data-config="ad_config.json" defer></script>
 </body>
 </html>
