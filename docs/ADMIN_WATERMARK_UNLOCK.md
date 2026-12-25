@@ -10,7 +10,7 @@ Voxel Audio includes a local admin watermark unlock scaffold.
 ## Local admin key
 
 ```text
-VOXEL-AUDIO-ADMIN
+[rotated 2026-12-25 — key held by Gary, only its SHA-256 hash ships in code]
 ```
 
 Entering the key unlocks no-watermark browser Record exports for the current browser/session and persists the unlock locally with `localStorage`.

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="description" content="Voxel Audio is a no-server local audio visualizer, browser record exporter, and FFmpeg MP4 render kit builder for songs and albums."/>
 <meta name="theme-color" content="#28e7ff"/>
 <title>Voxel Audio — No-Server Local Visualizer + Record Export</title>
@@ -139,6 +139,85 @@ body.hub-clean .bootDiag.active{display:block!important}
 .exportHistoryEdit input[type=color]{padding:0;height:28px;cursor:pointer}
 .exportHistoryActions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 
+
+/* walkthrough layout fix 2026-12-25: title/nav clear of topbar, dock, panels */
+.title{top:100px}.subtitle{top:123px}
+.leftpanel,.rightpanel{top:146px}
+.bottomleft{bottom:202px}.dropHint{bottom:202px}
+.moreFromNav{position:fixed;left:14px;right:14px;bottom:168px;z-index:23;text-align:center;font:13px system-ui,sans-serif;color:#aeb8d8}
+.moreFromNav a{color:#28e7ff;text-decoration:none}.moreFromNav a:hover{text-decoration:underline}
+@media(max-width:760px){.title{top:100px}.subtitle{top:123px}.leftpanel,.rightpanel{top:146px}.dropHint{display:none}.moreFromNav{font-size:11px;bottom:158px}.bottomleft{bottom:226px}}
+
+/* phone-applicable pass 2026-12-25: primary flow fits one phone screen, 44px touch targets,
+   no horizontal hunting, export/preview/album/docs usable at phone widths */
+canvas{touch-action:none}
+@media(max-width:760px){
+  html,body{height:100dvh}
+  .topbar{left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));flex-wrap:wrap;overflow:visible;max-height:none;gap:6px;padding:0}
+  .searchBox{order:-1;flex:1 1 100%;min-width:0;max-width:none;min-height:48px;padding:8px 12px}
+  .searchBox input{min-width:0;font-size:16px}
+  #playBtn,#backBtn,#resetBtn,#recenterBtn{flex:1 1 0;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;padding:10px 4px;text-align:center}
+  .seedBox,#applySeedBtn,#randomSeedBtn,#mainViewBtn,#themeBtn,#qualityBtn,#preflightBtn,#kitSpeedBtn,#formatBtn,#testExportBtn,#chainExportBtn,#hubToggleBtn,.colorBox{display:none!important}
+  .quickDock{left:8px;right:8px;top:calc(112px + env(safe-area-inset-top));display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;overflow:visible;max-width:none}
+  .quickBtn{min-height:44px;font-size:11px;padding:8px 2px;text-align:center;white-space:normal}
+  #dockExportBindingsBtn{display:none}
+  .title{top:calc(228px + env(safe-area-inset-top));left:12px;font-size:16px}
+  .subtitle{top:calc(250px + env(safe-area-inset-top));left:12px;right:12px;font-size:8px;letter-spacing:.18em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .leftpanel{top:calc(274px + env(safe-area-inset-top));left:8px;right:8px;width:auto;height:auto;max-height:min(210px,calc(100dvh - 474px));min-height:96px;padding:10px 12px}
+  .leftpanel .notice{display:none}
+  .leftpanel .mono{font-size:10px}
+  .rightpanel{display:none!important}
+  .hovercard{display:none!important}
+  .bottomleft{left:8px;right:8px;bottom:calc(178px + env(safe-area-inset-bottom));width:auto;max-width:none;padding:7px 9px}
+  .footerline{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .footerline::-webkit-scrollbar{display:none}
+  .footerline>*{flex:0 0 auto}
+  .moreFromNav{left:8px;right:8px;bottom:calc(118px + env(safe-area-inset-bottom));font-size:10px;line-height:1.4}
+  .moreFromNav a{display:inline-block;padding:2px 0}
+  .wavePanel{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));height:104px!important}
+  .playerBar{left:10px;right:10px;top:6px;gap:8px}
+  .playerBar input[type=range]{height:36px}
+  #floatingImage{top:60%;width:38vw;height:38vw}
+  .bootDiag{top:auto;left:8px;right:8px;transform:none;bottom:calc(226px + env(safe-area-inset-bottom));max-width:none}
+  .exportPanel{left:8px;right:8px;width:auto;bottom:calc(120px + env(safe-area-inset-bottom));max-height:52dvh}
+  .exportHistoryPanel{left:8px;right:8px;width:auto;bottom:calc(120px + env(safe-area-inset-bottom));max-height:48dvh}
+  .previewPanel{width:calc(100vw - 16px);top:46%;padding:10px}
+  .previewTop{flex-wrap:wrap}
+  .previewActions{flex-wrap:wrap}
+  .albumOverlay,.docsOverlay{padding:6px}
+  .albumHeader,.docsHeader{padding:12px;flex-wrap:wrap}
+  .albumControls{max-height:36dvh}
+  .docsNav{max-height:132px}
+  .docsContent{padding:14px;font-size:14px}
+  .miniBtn,.docsNav button{min-height:44px;padding:10px 12px;font-size:11px}
+  .exportActions .miniBtn{flex:1 1 40%}
+  .exportNameBox{min-height:48px}
+  .exportNameBox input{font-size:16px}
+  .trackRow{min-height:44px}
+  .albumTrack{min-height:48px}
+  input[type=color]{min-width:44px;min-height:44px}
+}
+@media(max-width:380px){
+  .quickBtn{font-size:10px}
+  .title{font-size:15px}
+  .subtitle{font-size:7.5px;letter-spacing:.14em}
+  .leftpanel{max-height:min(180px,calc(100dvh - 474px))}
+}
+@media(max-width:900px) and (max-height:500px){
+  .title,.subtitle,.leftpanel,.bottomleft,.moreFromNav,.dropHint,.hovercard,.rightpanel{display:none!important}
+  .topbar{left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));flex-wrap:nowrap;overflow:visible;max-height:none;gap:6px;padding:0}
+  .searchBox{flex:1 1 auto;min-width:0;max-width:none;min-height:48px}
+  .searchBox input{min-width:0;font-size:16px}
+  #playBtn,#backBtn,#resetBtn,#recenterBtn{flex:0 0 auto;min-height:48px;display:flex;align-items:center;font-size:13px}
+  .seedBox,#applySeedBtn,#randomSeedBtn,#mainViewBtn,#themeBtn,#qualityBtn,#preflightBtn,#kitSpeedBtn,#formatBtn,#testExportBtn,#chainExportBtn,#hubToggleBtn,.colorBox,#dockExportBindingsBtn{display:none!important}
+  .quickDock{left:8px;right:8px;top:calc(64px + env(safe-area-inset-top));display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:6px;overflow:visible;max-width:none}
+  .quickBtn{min-height:44px;font-size:11px;text-align:center}
+  .bootDiag{top:auto;left:8px;right:8px;transform:none;bottom:calc(100px + env(safe-area-inset-bottom));max-width:none}
+  .wavePanel{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));height:84px!important}
+  .exportPanel,.exportHistoryPanel{left:8px;right:8px;width:auto;bottom:calc(96px + env(safe-area-inset-bottom));max-height:56dvh}
+  .miniBtn{min-height:44px}
+  .exportNameBox input{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -555,7 +634,7 @@ imageInput.onchange=()=>bindImageFile(imageInput.files&&imageInput.files[0],focu
 playBtn.onclick=async()=>{if(!audio.src&&focusedObjectId)return playTrack(focusedObjectId);if(!audio.src&&visibleCache[0])return playTrack(visibleCache[0].id);ensureAudioGraph();if(audioContext.state==='suspended')await audioContext.resume();if(audio.paused){await audio.play();playBtn.textContent='Pause';validatorState.textContent='PLAYING'}else{audio.pause();playBtn.textContent='Play';validatorState.textContent='PAUSED'}};audio.onended=()=>{playBtn.textContent='Play';validatorState.textContent='ENDED'};seek.oninput=()=>{if(audio.duration)audio.currentTime=Number(seek.value)/1000*audio.duration};
 borderColor.oninput=()=>{borderHex=borderColor.value;document.documentElement.style.setProperty('--borderRgb',borderHex)};waveColor.oninput=()=>{waveHex=waveColor.value;document.documentElement.style.setProperty('--waveRgb',waveHex)};
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(mainView!=='icon')return;const before=screenToWorld(e.clientX,e.clientY),factor=e.deltaY<0?1.12:.89;zoom=Math.max(.25,Math.min(6,zoom*factor));const after=screenToWorld(e.clientX,e.clientY);panX+=after.x-before.x;panY+=after.y-before.y},{passive:false});canvas.onmousedown=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY};addEventListener('mouseup',()=>dragging=false);addEventListener('mousemove',e=>{if(dragging&&mainView==='icon'){panX+=(e.clientX-lastX)/zoom;panY+=(e.clientY-lastY)/zoom;lastX=e.clientX;lastY=e.clientY}if(tNow-lastHoverMove<33)return;lastHoverMove=tNow;hovered=mainView==='icon'?pickIcon(e.clientX,e.clientY):pickWeb(e.clientX,e.clientY);if(hovered&&!document.body.classList.contains('hub-clean')){hoverCard.style.display='block';hoverCard.style.left=Math.min(w-300,e.clientX+16)+'px';hoverCard.style.top=Math.min(h-190,e.clientY+16)+'px';hoverTitle.textContent=trackDisplayTitle(hovered)||hovered.label||hovered.id;hoverGrid.innerHTML=`<div>folder</div><div>${hovered.folder}</div><div>song</div><div>${trackDisplayTitle(hovered)||hovered.id}</div><div>file</div><div>${hovered.name||hovered.id}</div><div>image</div><div>${hovered.image?'bound':'none'}</div><div>size</div><div>${hovered.file?Math.round(hovered.file.size/1024)+' KB':'demo'}</div><div>click</div><div>play audio</div>`}else hoverCard.style.display='none'});
-canvas.onclick=e=>{const p=mainView==='icon'?pickIcon(e.clientX,e.clientY):pickWeb(e.clientX,e.clientY);if(p)playTrack(p.objectId||p.id)};canvas.ondragover=e=>{e.preventDefault();dropHint.classList.add('hot')};canvas.ondragleave=()=>dropHint.classList.remove('hot');canvas.ondrop=async e=>{e.preventDefault();dropHint.classList.remove('hot');if(await loadDroppedFolder(e))return;const p=mainView==='icon'?pickIcon(e.clientX,e.clientY):pickWeb(e.clientX,e.clientY);bindDroppedImage(e,p?.objectId||p?.id||focusedObjectId||currentTrack?.id)};
+canvas.onclick=e=>{const p=mainView==='icon'?pickIcon(e.clientX,e.clientY):pickWeb(e.clientX,e.clientY);if(p)playTrack(p.objectId||p.id)};let touchDrag=null,touchPinch=0,touchMovedPx=0;canvas.addEventListener('touchstart',e=>{touchMovedPx=0;if(e.touches.length===1){touchDrag={x:e.touches[0].clientX,y:e.touches[0].clientY};touchPinch=0}else if(e.touches.length===2){touchDrag=null;touchPinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}},{passive:true});canvas.addEventListener('touchmove',e=>{e.preventDefault();if(e.touches.length===1&&touchDrag&&mainView==='icon'){const t=e.touches[0],dx=t.clientX-touchDrag.x,dy=t.clientY-touchDrag.y;touchMovedPx+=Math.abs(dx)+Math.abs(dy);panX+=dx/zoom;panY+=dy/zoom;touchDrag={x:t.clientX,y:t.clientY}}else if(e.touches.length===2&&touchPinch>0){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);touchMovedPx+=Math.abs(d-touchPinch);zoom=Math.max(.25,Math.min(6,zoom*(d/touchPinch)));touchPinch=d}},{passive:false});canvas.addEventListener('touchend',()=>{touchDrag=null;touchPinch=0;if(touchMovedPx>8){const suppress=ev=>{ev.stopImmediatePropagation();ev.preventDefault()};canvas.addEventListener('click',suppress,{capture:true,once:true});setTimeout(()=>canvas.removeEventListener('click',suppress,{capture:true}),400)}},{passive:true});canvas.ondragover=e=>{e.preventDefault();dropHint.classList.add('hot')};canvas.ondragleave=()=>dropHint.classList.remove('hot');canvas.ondrop=async e=>{e.preventDefault();dropHint.classList.remove('hot');if(await loadDroppedFolder(e))return;const p=mainView==='icon'?pickIcon(e.clientX,e.clientY):pickWeb(e.clientX,e.clientY);bindDroppedImage(e,p?.objectId||p?.id||focusedObjectId||currentTrack?.id)};
 function pickIcon(sx,sy){let best=null,bestD=1e9;for(const o of truncatedVisible()){const p=worldToScreen(o.x,o.y),d=Math.hypot(p.x-sx,p.y-sy),r=Math.max(13,o.size*zoom*1.1);if(d<r&&d<bestD){best=o;bestD=d}}return best}let webHoverPoints=[];function project3(p,t){const yaw=t*.00015,pitch=-.28;let x=p.x,y=p.y,z=p.z,cx=Math.cos(yaw),sx=Math.sin(yaw),x1=x*cx-z*sx,z1=x*sx+z*cx,cy=Math.cos(pitch),sy=Math.sin(pitch),y2=y*cy-z1*sy,z2=y*sy+z1*cy,cam=560,s=cam/(cam+z2+260);return{x:w*.44+x1*s,y:h*.53+y2*s,s,z:z2}}function pickWeb(mx,my){let best=null,bestD=1e9;for(const p of webHoverPoints){const d=Math.hypot(mx-p.x,my-p.y);if(d<p.r&&d<bestD){best=objectById(p.objectId);bestD=d}}return best}
 function buildBackgroundCache(){bgCanvas=document.createElement('canvas');bgCanvas.width=Math.max(1,Math.floor(w));bgCanvas.height=Math.max(1,Math.floor(h));bgCtx=bgCanvas.getContext('2d',{alpha:false});if(theme==='light'){bgCtx.fillStyle='#e7e0d3';bgCtx.fillRect(0,0,w,h)}else{bgCtx.fillStyle='#030611';bgCtx.fillRect(0,0,w,h);const g=bgCtx.createRadialGradient(w*.5,h*.46,30,w*.5,h*.46,Math.max(w,h)*.58);g.addColorStop(0,'rgba(66,35,120,0.075)');g.addColorStop(.34,'rgba(30,12,58,0.10)');g.addColorStop(1,'rgba(2,3,8,0)');bgCtx.fillStyle=g;bgCtx.fillRect(0,0,w,h);if(qualityMode!=='lite'){bgCtx.strokeStyle='rgba(117,77,200,0.045)';for(let x=0;x<w;x+=Q.grid){bgCtx.beginPath();bgCtx.moveTo(x,0);bgCtx.lineTo(x,h);bgCtx.stroke()}for(let y=0;y<h;y+=Q.grid){bgCtx.beginPath();bgCtx.moveTo(0,y);bgCtx.lineTo(w,y);bgCtx.stroke()}}}bgKey=[theme,w,h,Q.grid,qualityMode].join('|')}
 function drawBg(){const key=[theme,w,h,Q.grid,qualityMode].join('|');if(!bgCanvas||bgCanvas.width!==Math.floor(w)||bgCanvas.height!==Math.floor(h)||bgKey!==key)buildBackgroundCache();ctx.drawImage(bgCanvas,0,0,w,h)}
@@ -960,7 +1039,8 @@ function drawSmoothExportBars(g,x,y,w,h,accent){
 }
 
 
-const LOCAL_ADMIN_WATERMARK_KEY='VOXEL-AUDIO-ADMIN';
+const LOCAL_ADMIN_WATERMARK_KEY_SHA256='a4e6a3e05f8fd8e1e443ad142ad52dddf9d136f3a97193428b443e8f6c8e7b98';
+async function sha256Hex(text){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
 const ADMIN_UNLOCK_STORAGE_KEY='voxel_audio_admin_no_watermark_unlocked_v1';
 const ADMIN_NAME_STORAGE_KEY='voxel_audio_admin_name_v1';
 
@@ -973,10 +1053,10 @@ function updateAdminWatermarkState(){
     adminWatermarkState.style.color=adminWatermarkUnlocked?'#9dffb2':'#aeb8d8';
   }
 }
-function unlockAdminWatermark(){
+async function unlockAdminWatermark(){
   const key=(adminKeyInput&&adminKeyInput.value?adminKeyInput.value.trim():'');
   const adminName=getAdminName();
-  if(key===LOCAL_ADMIN_WATERMARK_KEY){
+  if(key&&await sha256Hex(key)===LOCAL_ADMIN_WATERMARK_KEY_SHA256){
     adminWatermarkUnlocked=true;
     try{
       localStorage.setItem(ADMIN_UNLOCK_STORAGE_KEY,'1');
@@ -2235,6 +2315,6 @@ function frame(t){requestAnimationFrame(frame);if(document.hidden)return;tNow=t;
 })();
 </script>
 <script src="shared-ads.js" data-surface="voxel-audio" data-adsense="forbidden" data-config="ad_config.json" defer></script>
-<nav aria-label="More from TizWildin Entertainment" style="position:relative;z-index:5;padding:14px 18px;text-align:center;font:14px system-ui,sans-serif">More from TizWildin Entertainment: <a href="https://garebear99.github.io/Universal-Audio-Analyzer/" target="_blank" rel="noopener">Universal Audio Analyzer</a> — free BPM, key, Camelot and stem splitter in your browser</nav>
+<nav class="moreFromNav" aria-label="More from TizWildin Entertainment">More from TizWildin Entertainment: <a href="https://garebear99.github.io/Universal-Audio-Analyzer/" target="_blank" rel="noopener">Universal Audio Analyzer</a> · <a href="https://garebear99.github.io/BannerBass/" target="_blank" rel="noopener">BannerBass</a> · <a href="https://garebear99.github.io/MasterMaid/" target="_blank" rel="noopener">MasterMaid</a> · <a href="https://garebear99.github.io/GlueMaid/" target="_blank" rel="noopener">GlueMaid</a> · <a href="https://garebear99.github.io/SpaceMaid/" target="_blank" rel="noopener">SpaceMaid</a> · <a href="https://garebear99.github.io/TizWildinEntertainmentHUB/" target="_blank" rel="noopener">TizWildin Entertainment HUB</a></nav>
 </body>
 </html>

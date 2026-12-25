@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.8.17 walkthrough pass — 2026-12-25
+
+- Full walkthrough of the public site: title/subtitle clear of the top bar and Quick Dock, More from TizWildin Entertainment footer placed clear of panels on desktop and mobile, full house link set (Universal Audio Analyzer, BannerBass, MasterMaid, GlueMaid, SpaceMaid, HUB).
+- Admin watermark key rotated: the previously published key is dead, the new key is held by Gary, and only its SHA-256 hash ships in code. Key removed from README and docs.
+- README: live-tool link and working screenshot at the top, documentation-map table repaired, roadmap corrected (GitHub Pages is live), version aligned to v1.8.17.
+
 ## v1.8.17 — Banner Bass $5 lifetime add-on + Google Auth scaffold (unreleased)
 
 - Added Banner Bass as a $5 USD one-time lifetime add-on: purchase-flow scaffold, license-key unlock in the export panel, and a public GitHub.io landing page (`banner-bass.html`). Checkout is Stripe-ready but disabled until Stripe is connected — no payment is taken.

@@ -78,7 +78,7 @@ This is the correct low-weight direction because the app avoids forcing every vi
 
 ### Admin watermark scaffold
 
-- Local key scaffold: `VOXEL-AUDIO-ADMIN`.
+- Local key scaffold: `[rotated 2026-12-25 — key held by Gary, only its SHA-256 hash ships in code]`.
 - Unlock state persists locally with `localStorage`.
 - Unlock hides watermark in Live Preview and Browser Record.
 - FFmpeg Kit manifest records the admin clean-export status.

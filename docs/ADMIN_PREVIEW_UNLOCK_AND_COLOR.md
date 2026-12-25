@@ -13,7 +13,7 @@ The export panel includes:
 Admin key:
 
 ```text
-VOXEL-AUDIO-ADMIN
+[rotated 2026-12-25 — key held by Gary, only its SHA-256 hash ships in code]
 ```
 
 When unlocked:

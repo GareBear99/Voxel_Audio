@@ -1,6 +1,10 @@
 # Voxel Audio
 
-## Current release status — v1.8.16
+**Open the live tool: https://garebear99.github.io/Voxel_Audio/** — no server, no account, no uploads. Your audio and images stay on your machine.
+
+![Voxel Audio](assets/voxel-audio.png)
+
+## Current release status — v1.8.17
 
 This package has been audited and aligned as a **low-weight local creator tool**:
 
@@ -676,7 +680,6 @@ voxel-audio/
 - Album route import/export JSON.
 - Drag reorder album route tracks.
 - Optional waveform style presets.
-- GitHub Pages demo shell.
 - Optional WebCodecs/WebGPU renderer path.
 
 ---
@@ -731,11 +734,7 @@ Long metadata text is automatically ellipsized to stay inside the safe lane.
 
 The export panel includes **Admin name** and **Admin key** inputs.
 
-Local dev/admin key:
-
-```text
-VOXEL-AUDIO-ADMIN
-```
+The admin key was rotated on 2026-12-25 and is held by Gary; only its SHA-256 hash ships in the code, so the published source no longer contains a usable key.
 
 Entering the key disables the free watermark for browser Record exports in the current local browser/session. This is a development scaffold only; production no-watermark access must be enforced server-side through Google OAuth, Stripe, and render entitlement checks.
 
@@ -834,8 +833,8 @@ For the current audited and production-hardened package state, use these docs fi
 | Document | Purpose |
 |---|---|
 | `docs/EXTENSIVE_AUDIT_REPORT.md` | Full package audit, confirmed capabilities, known constraints, and next engineering pass. |
-| `docs/PERFORMANCE_TUNING.md`
-- `docs/SONG_TITLE_AUTHORITY.md` | Weak-hardware Lite/Eco operating guide and performance governor notes. |
+| `docs/PERFORMANCE_TUNING.md` | Weak-hardware Lite/Eco operating guide and performance governor notes. |
+| `docs/SONG_TITLE_AUTHORITY.md` | Song title authority rules for export metadata. |
 | `docs/RELEASE_STATUS.md` | What is ready now vs. what is still roadmap. |
 | `docs/OPERATOR_MANUAL.md` | Straight usage manual for loading, binding, previewing, recording, vault, and FFmpeg kit workflow. |
 | `docs/ARCHITECTURE.md` | Runtime layer map and quality ladder. |
@@ -870,3 +869,8 @@ Browser Record MP4 is restored and now tries direct `<audio>.captureStream()` be
 ## More from TizWildin Entertainment
 
 - [Universal Audio Analyzer](https://garebear99.github.io/Universal-Audio-Analyzer/) — free local browser audio analyzer and lightweight stem splitter: BPM, key, Camelot, energy scores, and downloadable WAV stems, no uploads and no account. ([source](https://github.com/GareBear99/Universal-Audio-Analyzer))
+- [BannerBass](https://garebear99.github.io/BannerBass/) — static .io music banner maker.
+- [MasterMaid](https://garebear99.github.io/MasterMaid/) — deterministic auto-mastering.
+- [GlueMaid](https://garebear99.github.io/GlueMaid/) — free zero-latency mix-bus glue.
+- [SpaceMaid](https://garebear99.github.io/SpaceMaid/) — free zero-latency spatial reverb for macOS.
+- [TizWildin Entertainment HUB](https://garebear99.github.io/TizWildinEntertainmentHUB/) — every plugin and tool in one place.
