@@ -866,3 +866,7 @@ The small side metadata scroll now holds longer at the end before resetting back
 ### v1.8.10 MP4 Direct Audio Restore
 
 Browser Record MP4 is restored and now tries direct `<audio>.captureStream()` before WebAudio capture to reduce silent MP4 exports. The recorder logs audio/video track counts before recording starts. See `docs/MP4_DIRECT_AUDIO_RESTORE.md`.
+
+## More from TizWildin Entertainment
+
+- [Universal Audio Analyzer](https://garebear99.github.io/Universal-Audio-Analyzer/) — free local browser audio analyzer and lightweight stem splitter: BPM, key, Camelot, energy scores, and downloadable WAV stems, no uploads and no account. ([source](https://github.com/GareBear99/Universal-Audio-Analyzer))
